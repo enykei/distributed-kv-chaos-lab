@@ -1,0 +1,6 @@
+services:
+  objects:
+    image: kv-lab:local
+    pull_policy: never
+    command: ["python", "-m", "src.storage_node.mock"]
+    volumes: ["mock:/data"]

@@ -1,0 +1,3 @@
+# Resource observations
+
+Router peak scheduling lag since startup was 16.32 ms. Large lag can indicate asyncio saturation or OS scheduling. Summed WAL append time including thread dispatch and fsync was 30784.4 ms across five replicas. Read repair added 15 RPCs beyond normal fan-out. These extra writes contend for the same WAL lock. Peak p99 was 165.93 ms. Overlapping node times cannot be added to infer client latency.

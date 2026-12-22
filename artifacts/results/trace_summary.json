@@ -1,0 +1,16 @@
+{
+  "source": "synthetic Pareto/Zipf seed 42",
+  "requests": 120000,
+  "read_share": 0.7716916666666667,
+  "zipf_alpha": 1.1054806267950916,
+  "fano": {
+    "1": 40.60336536718652,
+    "10": 182.35999450849582,
+    "60": 251.81466814860806
+  },
+  "gap_p50_p99_seconds": [
+    0.010902878706076535,
+    0.165674223885708
+  ],
+  "interpretation": "Fano above one indicates excess count variance. Rank fit uses keys with at least ten hits."
+}

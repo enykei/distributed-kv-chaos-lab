@@ -1,0 +1,281 @@
+{
+  "scenario_01": {
+    "name": "sine_traffic",
+    "coefficients": {
+      "seed": 301,
+      "base": 50,
+      "waves": [
+        [
+          22.0,
+          0.05,
+          0.35
+        ]
+      ],
+      "partition": null,
+      "exponential": null,
+      "ramp": null,
+      "pulse": null,
+      "jump": null
+    },
+    "equations": {
+      "arrival": "base + sum(A*sin(2*pi*f*t+phi))",
+      "partition": "start <= t < end",
+      "exponential": "d*exp(k*(t-start)) for t>=start",
+      "ramp": "clip(m*(t-start),0,1)",
+      "pulse": "height if t%period<width",
+      "jump": "height if t>=start"
+    }
+  },
+  "scenario_02": {
+    "name": "step_partition",
+    "coefficients": {
+      "seed": 302,
+      "base": 50,
+      "waves": [],
+      "partition": [
+        "node-3",
+        15.0,
+        40.0
+      ],
+      "exponential": null,
+      "ramp": null,
+      "pulse": null,
+      "jump": null
+    },
+    "equations": {
+      "arrival": "base + sum(A*sin(2*pi*f*t+phi))",
+      "partition": "start <= t < end",
+      "exponential": "d*exp(k*(t-start)) for t>=start",
+      "ramp": "clip(m*(t-start),0,1)",
+      "pulse": "height if t%period<width",
+      "jump": "height if t>=start"
+    }
+  },
+  "scenario_03": {
+    "name": "exp_latency",
+    "coefficients": {
+      "seed": 303,
+      "base": 50,
+      "waves": [],
+      "partition": null,
+      "exponential": [
+        6.0,
+        0.065,
+        10.0
+      ],
+      "ramp": null,
+      "pulse": null,
+      "jump": null
+    },
+    "equations": {
+      "arrival": "base + sum(A*sin(2*pi*f*t+phi))",
+      "partition": "start <= t < end",
+      "exponential": "d*exp(k*(t-start)) for t>=start",
+      "ramp": "clip(m*(t-start),0,1)",
+      "pulse": "height if t%period<width",
+      "jump": "height if t>=start"
+    }
+  },
+  "scenario_04": {
+    "name": "linear_loss",
+    "coefficients": {
+      "seed": 304,
+      "base": 50,
+      "waves": [],
+      "partition": null,
+      "exponential": null,
+      "ramp": [
+        0.007,
+        10.0
+      ],
+      "pulse": null,
+      "jump": null
+    },
+    "equations": {
+      "arrival": "base + sum(A*sin(2*pi*f*t+phi))",
+      "partition": "start <= t < end",
+      "exponential": "d*exp(k*(t-start)) for t>=start",
+      "ramp": "clip(m*(t-start),0,1)",
+      "pulse": "height if t%period<width",
+      "jump": "height if t>=start"
+    }
+  },
+  "scenario_05": {
+    "name": "periodic_gc",
+    "coefficients": {
+      "seed": 305,
+      "base": 50,
+      "waves": [],
+      "partition": null,
+      "exponential": null,
+      "ramp": null,
+      "pulse": [
+        95.0,
+        10.0,
+        2.0
+      ],
+      "jump": null
+    },
+    "equations": {
+      "arrival": "base + sum(A*sin(2*pi*f*t+phi))",
+      "partition": "start <= t < end",
+      "exponential": "d*exp(k*(t-start)) for t>=start",
+      "ramp": "clip(m*(t-start),0,1)",
+      "pulse": "height if t%period<width",
+      "jump": "height if t>=start"
+    }
+  },
+  "scenario_06": {
+    "name": "sine_plus_partition",
+    "coefficients": {
+      "seed": 306,
+      "base": 50,
+      "waves": [
+        [
+          22.0,
+          0.05,
+          0.35
+        ]
+      ],
+      "partition": [
+        "node-3",
+        15.0,
+        40.0
+      ],
+      "exponential": null,
+      "ramp": null,
+      "pulse": null,
+      "jump": null
+    },
+    "equations": {
+      "arrival": "base + sum(A*sin(2*pi*f*t+phi))",
+      "partition": "start <= t < end",
+      "exponential": "d*exp(k*(t-start)) for t>=start",
+      "ramp": "clip(m*(t-start),0,1)",
+      "pulse": "height if t%period<width",
+      "jump": "height if t>=start"
+    }
+  },
+  "scenario_07": {
+    "name": "ramp_loss_plus_exp_latency",
+    "coefficients": {
+      "seed": 307,
+      "base": 50,
+      "waves": [],
+      "partition": null,
+      "exponential": [
+        6.0,
+        0.065,
+        10.0
+      ],
+      "ramp": [
+        0.007,
+        10.0
+      ],
+      "pulse": null,
+      "jump": null
+    },
+    "equations": {
+      "arrival": "base + sum(A*sin(2*pi*f*t+phi))",
+      "partition": "start <= t < end",
+      "exponential": "d*exp(k*(t-start)) for t>=start",
+      "ramp": "clip(m*(t-start),0,1)",
+      "pulse": "height if t%period<width",
+      "jump": "height if t>=start"
+    }
+  },
+  "scenario_08": {
+    "name": "dual_sine_traffic",
+    "coefficients": {
+      "seed": 308,
+      "base": 50,
+      "waves": [
+        [
+          18.0,
+          0.05,
+          0.0
+        ],
+        [
+          11.0,
+          0.15,
+          0.0
+        ]
+      ],
+      "partition": null,
+      "exponential": null,
+      "ramp": null,
+      "pulse": null,
+      "jump": null
+    },
+    "equations": {
+      "arrival": "base + sum(A*sin(2*pi*f*t+phi))",
+      "partition": "start <= t < end",
+      "exponential": "d*exp(k*(t-start)) for t>=start",
+      "ramp": "clip(m*(t-start),0,1)",
+      "pulse": "height if t%period<width",
+      "jump": "height if t>=start"
+    }
+  },
+  "scenario_09": {
+    "name": "partition_plus_exp_recovery",
+    "coefficients": {
+      "seed": 309,
+      "base": 50,
+      "waves": [],
+      "partition": [
+        "node-3",
+        15.0,
+        40.0
+      ],
+      "exponential": [
+        130.0,
+        -0.16,
+        40.0
+      ],
+      "ramp": null,
+      "pulse": null,
+      "jump": null
+    },
+    "equations": {
+      "arrival": "base + sum(A*sin(2*pi*f*t+phi))",
+      "partition": "start <= t < end",
+      "exponential": "d*exp(k*(t-start)) for t>=start",
+      "ramp": "clip(m*(t-start),0,1)",
+      "pulse": "height if t%period<width",
+      "jump": "height if t>=start"
+    }
+  },
+  "scenario_10": {
+    "name": "triple_compound",
+    "coefficients": {
+      "seed": 310,
+      "base": 50,
+      "waves": [
+        [
+          22.0,
+          0.05,
+          0.35
+        ]
+      ],
+      "partition": null,
+      "exponential": null,
+      "ramp": [
+        0.007,
+        10.0
+      ],
+      "pulse": null,
+      "jump": [
+        75.0,
+        30.0
+      ]
+    },
+    "equations": {
+      "arrival": "base + sum(A*sin(2*pi*f*t+phi))",
+      "partition": "start <= t < end",
+      "exponential": "d*exp(k*(t-start)) for t>=start",
+      "ramp": "clip(m*(t-start),0,1)",
+      "pulse": "height if t%period<width",
+      "jump": "height if t>=start"
+    }
+  }
+}

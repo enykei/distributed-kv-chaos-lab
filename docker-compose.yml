@@ -1,0 +1,83 @@
+name: distributed-kv-chaos-lab
+x-python: &python
+  image: kv-lab:local
+  pull_policy: never
+  restart: on-failure
+x-node: &node
+  <<: *python
+  command: ["python", "-m", "src.storage_node.server"]
+  depends_on:
+    - objects
+  healthcheck:
+    test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health')"]
+    interval: 5s
+    timeout: 3s
+    retries: 20
+services:
+  objects:
+    image: cgr.dev/chainguard/minio:latest
+    command: ["server", "/data"]
+    user: "0:0"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    volumes: ["minio:/data"]
+    ports: ["127.0.0.1:9000:9000"]
+  node-1:
+    <<: *node
+    environment:
+      NODE: node-1
+      S3_URL: http://objects:9000
+    volumes: ["disk-1:/data"]
+    ports: ["127.0.0.1:9101:8080"]
+  node-2:
+    <<: *node
+    environment:
+      NODE: node-2
+      S3_URL: http://objects:9000
+    volumes: ["disk-2:/data"]
+    ports: ["127.0.0.1:9102:8080"]
+  node-3:
+    <<: *node
+    environment:
+      NODE: node-3
+      S3_URL: http://objects:9000
+    volumes: ["disk-3:/data"]
+    ports: ["127.0.0.1:9103:8080"]
+  node-4:
+    <<: *node
+    environment:
+      NODE: node-4
+      S3_URL: http://objects:9000
+    volumes: ["disk-4:/data"]
+    ports: ["127.0.0.1:9104:8080"]
+  node-5:
+    <<: *node
+    environment:
+      NODE: node-5
+      S3_URL: http://objects:9000
+    volumes: ["disk-5:/data"]
+    ports: ["127.0.0.1:9105:8080"]
+  proxy:
+    <<: *python
+    command: ["python", "-m", "src.chaos_proxy.proxy"]
+    ports: ["127.0.0.1:8081:8081"]
+    depends_on:
+      node-1: {condition: service_healthy}
+      node-2: {condition: service_healthy}
+      node-3: {condition: service_healthy}
+      node-4: {condition: service_healthy}
+      node-5: {condition: service_healthy}
+  router:
+    <<: *python
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on: [proxy]
+volumes:
+  minio:
+  mock:
+  disk-1:
+  disk-2:
+  disk-3:
+  disk-4:
+  disk-5:
